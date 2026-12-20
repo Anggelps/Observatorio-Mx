@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contribuir · Observatorio de mercados ilícitos y criminalidad en México</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark">OMx</span>
+        <span data-i18n="siteTitle">Observatorio de mercados ilícitos y criminalidad en México</span>
+      </a>
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="../" data-i18n="navHome">Inicio</a>
+        <a class="nav-link" href="../secciones/ofac/" data-i18n="navOfac">OFAC</a>
+        <a class="nav-link active" href="./" data-i18n="navContribute">Contribuir</a>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="construction-banner" role="status">
+    <div class="container">
+      <span class="dot-pulse" aria-hidden="true"></span>
+      <span data-i18n="constructionBanner">Sitio en construcción — Versión 1: datos municipales de empresas y organizaciones en México sancionadas por OFAC.</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../" data-i18n="navHome">Inicio</a>
+      <span>/</span>
+      <span data-i18n="navContribute">Contribuir</span>
+    </div>
+
+    <section class="hero">
+      <h1 data-i18n="contributeTitle">Contribuir con datos al observatorio</h1>
+      <p class="hero-lead" data-i18n="contributeLead">Este sitio es 100% estático y nadie puede escribir directamente en la base de datos. Todas las contribuciones pasan por un proceso de revisión y moderación antes de incorporarse.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title" data-i18n="contributeRulesTitle">Criterios obligatorios para aportar información</h2>
+      <ul class="rules-list">
+        <li data-i18n="contributeRule1">Los datos deben estar agregados por municipio (idealmente con clave INEGI de 5 dígitos) y año.</li>
+        <li data-i18n="contributeRule2">Toda aportación debe incluir una fuente verificable (enlace oficial, solicitud de transparencia o documento público).</li>
+        <li data-i18n="contributeRule3">No se aceptan datos personales ni nombres de personas físicas.</li>
+        <li data-i18n="contributeRule4">Todas las propuestas se revisan manualmente vía GitHub Issues antes de integrarse al repositorio.</li>
+      </ul>
+      <div style="margin-top: 16px;">
+        <a
+          class="btn btn-primary"
+          href="https://github.com/anggelps/Observatorio-Mx/issues/new?template=aporte-de-datos.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="contributeBtn"
+        >Enviar aporte mediante GitHub Issues →</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title" data-i18n="contributeFormatTitle">Formato común esperado (formato largo municipal)</h2>
+      <p class="card-desc" style="margin: 8px 0 12px;" data-i18n="contributeFormatDesc">Las secciones municipales futuras utilizan un esquema tabular uniforme para facilitar la integración de nuevas series anuales sin modificar el código del sitio:</p>
+      <pre class="code-block">cve_mun,municipio,estado,año,variable,valor,fuente,fecha_de_corte
+25006,Culiacán,Sinaloa,2022,tomas_clandestinas,18,PEMEX / Transparencia,2023-12-31</pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerLeft">Observatorio de mercados ilícitos y criminalidad en México · Sitio estático en GitHub Pages</span>
+      <span class="mono" data-i18n="footerRight">Código abierto · Costo $0</span>
+    </div>
+  </footer>
+
+  <script src="../js/i18n.js"></script>
+</body>
+</html>

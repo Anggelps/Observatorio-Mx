@@ -1,0 +1,14 @@
+{
+    "downloadedAtUtc":  "2026-12-20T01:37:36Z",
+    "cutoffDate":  "2026-12-19",
+    "ofacSdnUrl":  "https://www.treasury.gov/ofac/downloads/sdn.csv",
+    "ofacAddUrl":  "https://www.treasury.gov/ofac/downloads/add.csv",
+    "inegiSourceUrl":  "https://www.inegi.org.mx/app/ageeml/",
+    "inegiApiUsed":  "https://gaia.inegi.org.mx/wscatgeo/v2/geo/mgem/",
+    "programSeparators":  [
+                              "] ["
+                          ],
+    "rawEntitiesMexico":  570,
+    "rawAddressesMexico":  891,
+    "municipalitiesCatalogCount":  2478
+}

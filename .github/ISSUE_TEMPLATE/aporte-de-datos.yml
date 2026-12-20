@@ -1,0 +1,100 @@
+name: Aporte de datos municipales (moderado)
+description: Propuesta de datos agregados por municipio y año con fuente verificable para el Observatorio Mx.
+title: "[Aporte de datos]: "
+labels: ["aporte-de-datos", "pendiente-revision"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por contribuir al **Observatorio de mercados ilícitos y criminalidad en México**.
+        Todas las propuestas pasan por revisión manual antes de integrarse.
+        **Reglas:** solo datos agregados por municipio y año, con fuente verificable. No envíes datos personales ni nombres de personas físicas.
+
+  - type: dropdown
+    id: seccion
+    attributes:
+      label: Sección o tema
+      description: Elige la sección del observatorio o indica un nuevo tema.
+      options:
+        - Empresas y organizaciones sancionadas por OFAC
+        - Extracción ilegal de hidrocarburos (huachicol tradicional)
+        - Sitios de hospedaje de migrantes
+        - Homicidios
+        - Asesinato de policías
+        - Otro tema (especificar en notas)
+    validations:
+      required: true
+
+  - type: input
+    id: estado
+    attributes:
+      label: Estado (entidad federativa)
+      placeholder: "Ej. Sinaloa"
+    validations:
+      required: true
+
+  - type: input
+    id: municipio
+    attributes:
+      label: Municipio
+      placeholder: "Ej. Culiacán"
+    validations:
+      required: true
+
+  - type: input
+    id: cve_mun
+    attributes:
+      label: Clave INEGI municipal (5 dígitos, opcional)
+      placeholder: "Ej. 25006"
+    validations:
+      required: false
+
+  - type: input
+    id: anio
+    attributes:
+      label: Año
+      placeholder: "Ej. 2022"
+    validations:
+      required: true
+
+  - type: input
+    id: variable
+    attributes:
+      label: Variable
+      placeholder: "Ej. tomas_clandestinas"
+    validations:
+      required: true
+
+  - type: input
+    id: valor
+    attributes:
+      label: Valor
+      placeholder: "Ej. 42"
+    validations:
+      required: true
+
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente verificable (enlace o documento)
+      description: URL oficial, folio de solicitud de transparencia o referencia documental verificable.
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas adicionales
+      description: Contexto metodológico, fecha de corte o aclaraciones relevantes.
+      placeholder: "Incluye detalles sobre el periodo o metodología de la fuente..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmacion
+    attributes:
+      label: Verificación obligatoria
+      options:
+        - label: Confirmo que los datos están agregados por municipio y año, cuentan con fuente verificable y NO incluyen datos personales ni nombres de personas físicas.
+          required: true
