@@ -8,10 +8,10 @@
   --text: #e6edf3;
   --text-muted: #9aa7b8;
   --text-dim: #6f7f93;
-  --accent: #e0a458;
-  --accent-soft: rgba(224, 164, 88, 0.14);
-  --steel: #5b8fb9;
-  --steel-soft: rgba(91, 143, 185, 0.14);
+  --accent: #3fb97a;
+  --accent-soft: rgba(63, 185, 122, 0.14);
+  --steel: #4cc38a;
+  --steel-soft: rgba(76, 195, 138, 0.14);
   --ok: #4fa87c;
   --ok-soft: rgba(79, 168, 124, 0.14);
   --warn: #d97536;
@@ -95,7 +95,7 @@ a:hover {
   height: 28px;
   border-radius: 6px;
   background: var(--accent-soft);
-  border: 1px solid rgba(224, 164, 88, 0.35);
+  border: 1px solid rgba(63, 185, 122, 0.4);
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -148,13 +148,13 @@ a:hover {
 
 .lang-btn.active {
   background: var(--accent);
-  color: #0e1318;
+  color: #0b1410;
 }
 
 /* Under construction banner */
 .construction-banner {
-  background: rgba(224, 164, 88, 0.08);
-  border-bottom: 1px solid rgba(224, 164, 88, 0.22);
+  background: rgba(63, 185, 122, 0.08);
+  border-bottom: 1px solid rgba(63, 185, 122, 0.25);
   color: var(--accent);
   font-size: 0.84rem;
   padding: 7px 0;
@@ -231,7 +231,7 @@ main {
 }
 
 .section-card.is-active {
-  border-color: rgba(224, 164, 88, 0.4);
+  border-color: rgba(63, 185, 122, 0.4);
 }
 
 .section-card.is-active:hover {
@@ -514,21 +514,24 @@ main {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
 }
 
-.leaflet-tooltip.mun-label-tooltip {
-  background: rgba(14, 19, 24, 0.78) !important;
-  color: #f6e2b3 !important;
-  border: 1px solid rgba(224, 164, 88, 0.45) !important;
-  border-radius: 3px !important;
-  padding: 1px 5px !important;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-  pointer-events: none;
+.program-glossary {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
-.leaflet-tooltip.mun-label-tooltip::before {
-  display: none;
+.program-glossary ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.program-glossary li {
+  margin-bottom: 3px;
 }
 
 /* Charts */
@@ -553,7 +556,7 @@ main {
 /* Controls & Table */
 .controls-bar {
   display: grid;
-  grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(150px, 1fr)) auto;
+  grid-template-columns: minmax(200px, 1.3fr) repeat(4, minmax(135px, 1fr)) auto;
   gap: 10px;
   margin-bottom: 12px;
   align-items: end;
@@ -620,15 +623,15 @@ main {
 
 .btn-primary {
   background: var(--accent);
-  color: #0e1318;
+  color: #0b1410;
   border-color: var(--accent);
   font-weight: 600;
 }
 
 .btn-primary:hover {
-  background: #ebb368;
-  border-color: #ebb368;
-  color: #0e1318;
+  background: #52cc8d;
+  border-color: #52cc8d;
+  color: #0b1410;
 }
 
 .btn-group {

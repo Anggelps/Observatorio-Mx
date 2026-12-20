@@ -1,7 +1,7 @@
 {
     "source":  "INEGI - Catálogo Único de Claves Geoestadísticas / Marco Geoestadístico (wscatgeo v2)",
     "sourceUrl":  "https://www.inegi.org.mx/app/ageeml/",
-    "downloadedAt":  "2026-12-20T01:37:36Z",
+    "downloadedAt":  "2026-12-20T02:48:13Z",
     "count":  2478,
     "municipalities":  [
                            {
@@ -694,8 +694,8 @@
                                "cve_mun":  "07114",
                                "municipio":  "Benemérito de las Américas",
                                "estado":  "Chiapas",
-                               "lat":  16.281836,
-                               "lng":  -90.562509
+                               "lat":  16.339411,
+                               "lng":  -90.501936
                            },
                            {
                                "cve_mun":  "07069",
@@ -2689,8 +2689,8 @@
                                "cve_mun":  "12069",
                                "municipio":  "Xalpatláhuac",
                                "estado":  "Guerrero",
-                               "lat":  17.429809,
-                               "lng":  -98.541489
+                               "lat":  17.428619,
+                               "lng":  -98.482452
                            },
                            {
                                "cve_mun":  "12036",
@@ -2759,8 +2759,8 @@
                                "cve_mun":  "12043",
                                "municipio":  "Metlatónoc",
                                "estado":  "Guerrero",
-                               "lat":  17.138101,
-                               "lng":  -98.442787
+                               "lat":  17.12396,
+                               "lng":  -98.558166
                            },
                            {
                                "cve_mun":  "12007",
@@ -2899,15 +2899,15 @@
                                "cve_mun":  "12071",
                                "municipio":  "Xochistlahuaca",
                                "estado":  "Guerrero",
-                               "lat":  16.869427,
-                               "lng":  -98.157269
+                               "lat":  16.881908,
+                               "lng":  -98.116301
                            },
                            {
                                "cve_mun":  "12070",
                                "municipio":  "Xochihuehuetlán",
                                "estado":  "Guerrero",
-                               "lat":  17.90451,
-                               "lng":  -98.509298
+                               "lat":  17.892548,
+                               "lng":  -98.478621
                            },
                            {
                                "cve_mun":  "12083",
@@ -2962,15 +2962,15 @@
                                "cve_mun":  "12077",
                                "municipio":  "Marquelia",
                                "estado":  "Guerrero",
-                               "lat":  16.640446,
-                               "lng":  -98.744847
+                               "lat":  16.624492,
+                               "lng":  -98.800689
                            },
                            {
                                "cve_mun":  "12023",
                                "municipio":  "Cuajinicuilapa",
                                "estado":  "Guerrero",
-                               "lat":  16.474366,
-                               "lng":  -98.510456
+                               "lat":  16.477105,
+                               "lng":  -98.643734
                            },
                            {
                                "cve_mun":  "12048",
@@ -3116,8 +3116,8 @@
                                "cve_mun":  "12035",
                                "municipio":  "Iguala de la Independencia",
                                "estado":  "Guerrero",
-                               "lat":  18.226808,
-                               "lng":  -99.58212
+                               "lat":  18.192414,
+                               "lng":  -99.602305
                            },
                            {
                                "cve_mun":  "12031",
@@ -3319,8 +3319,8 @@
                                "cve_mun":  "13027",
                                "municipio":  "Huehuetla",
                                "estado":  "Hidalgo",
-                               "lat":  20.514159,
-                               "lng":  -98.064087
+                               "lat":  20.531857,
+                               "lng":  -98.033359
                            },
                            {
                                "cve_mun":  "13022",
@@ -4054,8 +4054,8 @@
                                "cve_mun":  "14112",
                                "municipio":  "Valle de Juárez",
                                "estado":  "Jalisco",
-                               "lat":  19.835174,
-                               "lng":  -102.972618
+                               "lat":  19.814654,
+                               "lng":  -102.983649
                            },
                            {
                                "cve_mun":  "14111",
@@ -4159,8 +4159,8 @@
                                "cve_mun":  "14107",
                                "municipio":  "Tuxcueca",
                                "estado":  "Jalisco",
-                               "lat":  20.146898,
-                               "lng":  -103.242036
+                               "lat":  20.139304,
+                               "lng":  -103.189349
                            },
                            {
                                "cve_mun":  "14108",
@@ -4733,8 +4733,8 @@
                                "cve_mun":  "15032",
                                "municipio":  "Donato Guerra",
                                "estado":  "Estado de México",
-                               "lat":  19.316442,
-                               "lng":  -100.184843
+                               "lat":  19.31889,
+                               "lng":  -100.122586
                            },
                            {
                                "cve_mun":  "15081",
@@ -4887,8 +4887,8 @@
                                "cve_mun":  "15101",
                                "municipio":  "Tianguistenco",
                                "estado":  "Estado de México",
-                               "lat":  19.1623,
-                               "lng":  -99.432164
+                               "lat":  19.162244,
+                               "lng":  -99.461696
                            },
                            {
                                "cve_mun":  "15090",
@@ -4915,8 +4915,8 @@
                                "cve_mun":  "15068",
                                "municipio":  "Ozumba",
                                "estado":  "Estado de México",
-                               "lat":  19.021756,
-                               "lng":  -98.809684
+                               "lat":  19.01613,
+                               "lng":  -98.795203
                            },
                            {
                                "cve_mun":  "15080",
@@ -5083,8 +5083,8 @@
                                "cve_mun":  "15016",
                                "municipio":  "Axapusco",
                                "estado":  "Estado de México",
-                               "lat":  19.763057,
-                               "lng":  -98.721296
+                               "lat":  19.766186,
+                               "lng":  -98.798137
                            },
                            {
                                "cve_mun":  "15112",
@@ -6210,8 +6210,8 @@
                                "cve_mun":  "16077",
                                "municipio":  "San Lucas",
                                "estado":  "Michoacán",
-                               "lat":  18.567259,
-                               "lng":  -100.762878
+                               "lat":  18.588169,
+                               "lng":  -100.798467
                            },
                            {
                                "cve_mun":  "16032",
@@ -6749,8 +6749,8 @@
                                "cve_mun":  "18011",
                                "municipio":  "Ruiz",
                                "estado":  "Nayarit",
-                               "lat":  21.991105,
-                               "lng":  -104.962562
+                               "lat":  22.016615,
+                               "lng":  -104.876849
                            },
                            {
                                "cve_mun":  "19035",
@@ -6945,8 +6945,8 @@
                                "cve_mun":  "19034",
                                "municipio":  "Marín",
                                "estado":  "Nuevo León",
-                               "lat":  25.874518,
-                               "lng":  -99.964618
+                               "lat":  25.886196,
+                               "lng":  -100.023314
                            },
                            {
                                "cve_mun":  "19045",
@@ -7127,15 +7127,15 @@
                                "cve_mun":  "20059",
                                "municipio":  "Heroica Ciudad de Miahuatlán de Porfirio Díaz",
                                "estado":  "Oaxaca",
-                               "lat":  16.348384,
-                               "lng":  -96.646075
+                               "lat":  16.361049,
+                               "lng":  -96.585033
                            },
                            {
                                "cve_mun":  "20177",
                                "municipio":  "San Juan Bautista Cuicatlán",
                                "estado":  "Oaxaca",
-                               "lat":  17.741168,
-                               "lng":  -96.969022
+                               "lat":  17.72551,
+                               "lng":  -96.922196
                            },
                            {
                                "cve_mun":  "20364",
@@ -7442,8 +7442,8 @@
                                "cve_mun":  "20125",
                                "municipio":  "San Carlos Yautepec",
                                "estado":  "Oaxaca",
-                               "lat":  16.414683,
-                               "lng":  -95.962233
+                               "lat":  16.422564,
+                               "lng":  -96.090631
                            },
                            {
                                "cve_mun":  "20124",
@@ -7470,8 +7470,8 @@
                                "cve_mun":  "20141",
                                "municipio":  "San Francisco del Mar",
                                "estado":  "Oaxaca",
-                               "lat":  16.232711,
-                               "lng":  -94.470417
+                               "lat":  16.207399,
+                               "lng":  -94.55292
                            },
                            {
                                "cve_mun":  "20147",
@@ -7533,8 +7533,8 @@
                                "cve_mun":  "20566",
                                "municipio":  "San Mateo Yucutindoo",
                                "estado":  "Oaxaca",
-                               "lat":  16.780479,
-                               "lng":  -97.382166
+                               "lat":  16.79166,
+                               "lng":  -97.295468
                            },
                            {
                                "cve_mun":  "20217",
@@ -7547,8 +7547,8 @@
                                "cve_mun":  "20016",
                                "municipio":  "Coicoyán de las Flores",
                                "estado":  "Oaxaca",
-                               "lat":  17.216021,
-                               "lng":  -98.217179
+                               "lat":  17.215831,
+                               "lng":  -98.183717
                            },
                            {
                                "cve_mun":  "20229",
@@ -7603,8 +7603,8 @@
                                "cve_mun":  "20290",
                                "municipio":  "San Nicolás Hidalgo",
                                "estado":  "Oaxaca",
-                               "lat":  17.776296,
-                               "lng":  -98.132616
+                               "lat":  17.77626,
+                               "lng":  -98.121821
                            },
                            {
                                "cve_mun":  "20043",
@@ -7645,8 +7645,8 @@
                                "cve_mun":  "20096",
                                "municipio":  "San Andrés Sinaxtla",
                                "estado":  "Oaxaca",
-                               "lat":  17.484687,
-                               "lng":  -97.296108
+                               "lat":  17.485141,
+                               "lng":  -97.273151
                            },
                            {
                                "cve_mun":  "20333",
@@ -7722,8 +7722,8 @@
                                "cve_mun":  "20378",
                                "municipio":  "Santa Cruz Mixtepec",
                                "estado":  "Oaxaca",
-                               "lat":  16.789997,
-                               "lng":  -96.90534
+                               "lat":  16.78113,
+                               "lng":  -96.855557
                            },
                            {
                                "cve_mun":  "20334",
@@ -7820,8 +7820,8 @@
                                "cve_mun":  "20329",
                                "municipio":  "San Pedro Teozacoalco",
                                "estado":  "Oaxaca",
-                               "lat":  16.995706,
-                               "lng":  -97.274804
+                               "lat":  17.002937,
+                               "lng":  -97.302527
                            },
                            {
                                "cve_mun":  "20330",
@@ -7967,8 +7967,8 @@
                                "cve_mun":  "20417",
                                "municipio":  "Santa María Jacatepec",
                                "estado":  "Oaxaca",
-                               "lat":  17.849852,
-                               "lng":  -96.131575
+                               "lat":  17.868038,
+                               "lng":  -96.204045
                            },
                            {
                                "cve_mun":  "20439",
@@ -8282,8 +8282,8 @@
                                "cve_mun":  "20545",
                                "municipio":  "Teotitlán de Flores Magón",
                                "estado":  "Oaxaca",
-                               "lat":  18.107377,
-                               "lng":  -97.112214
+                               "lat":  18.119102,
+                               "lng":  -97.087569
                            },
                            {
                                "cve_mun":  "20546",
@@ -8303,8 +8303,8 @@
                                "cve_mun":  "20186",
                                "municipio":  "San Juan Cieneguilla",
                                "estado":  "Oaxaca",
-                               "lat":  17.865406,
-                               "lng":  -98.270718
+                               "lat":  17.875296,
+                               "lng":  -98.310092
                            },
                            {
                                "cve_mun":  "20227",
@@ -9409,8 +9409,8 @@
                                "cve_mun":  "20139",
                                "municipio":  "San Francisco Chapulapa",
                                "estado":  "Oaxaca",
-                               "lat":  17.905571,
-                               "lng":  -96.745202
+                               "lat":  17.912799,
+                               "lng":  -96.719612
                            },
                            {
                                "cve_mun":  "20142",
@@ -9437,8 +9437,8 @@
                                "cve_mun":  "20143",
                                "municipio":  "San Francisco Ixhuatán",
                                "estado":  "Oaxaca",
-                               "lat":  16.352692,
-                               "lng":  -94.513076
+                               "lat":  16.335868,
+                               "lng":  -94.47571
                            },
                            {
                                "cve_mun":  "20144",
@@ -10277,8 +10277,8 @@
                                "cve_mun":  "20343",
                                "municipio":  "San Sebastián Abasolo",
                                "estado":  "Oaxaca",
-                               "lat":  16.984683,
-                               "lng":  -96.603316
+                               "lat":  16.986588,
+                               "lng":  -96.637984
                            },
                            {
                                "cve_mun":  "20346",
@@ -10886,8 +10886,8 @@
                                "cve_mun":  "20464",
                                "municipio":  "Santiago Ihuitlán Plumas",
                                "estado":  "Oaxaca",
-                               "lat":  17.881093,
-                               "lng":  -97.448304
+                               "lat":  17.880372,
+                               "lng":  -97.431811
                            },
                            {
                                "cve_mun":  "20465",
@@ -10963,8 +10963,8 @@
                                "cve_mun":  "20028",
                                "municipio":  "Heroica Ciudad de Ejutla de Crespo",
                                "estado":  "Oaxaca",
-                               "lat":  16.596582,
-                               "lng":  -96.731392
+                               "lat":  16.597683,
+                               "lng":  -96.660832
                            },
                            {
                                "cve_mun":  "20039",
@@ -11509,8 +11509,8 @@
                                "cve_mun":  "21046",
                                "municipio":  "Chapulco",
                                "estado":  "Puebla",
-                               "lat":  18.639641,
-                               "lng":  -97.40364
+                               "lat":  18.646605,
+                               "lng":  -97.410464
                            },
                            {
                                "cve_mun":  "21002",
@@ -11544,8 +11544,8 @@
                                "cve_mun":  "21201",
                                "municipio":  "Xochiltepec",
                                "estado":  "Puebla",
-                               "lat":  18.6581,
-                               "lng":  -98.336963
+                               "lat":  18.653309,
+                               "lng":  -98.325113
                            },
                            {
                                "cve_mun":  "21197",
@@ -11614,8 +11614,8 @@
                                "cve_mun":  "21126",
                                "municipio":  "San Jerónimo Tecuanipan",
                                "estado":  "Puebla",
-                               "lat":  19.034921,
-                               "lng":  -98.393752
+                               "lat":  19.038858,
+                               "lng":  -98.412238
                            },
                            {
                                "cve_mun":  "21161",
@@ -11726,8 +11726,8 @@
                                "cve_mun":  "21113",
                                "municipio":  "Piaxtla",
                                "estado":  "Puebla",
-                               "lat":  18.113975,
-                               "lng":  -98.270751
+                               "lat":  18.085027,
+                               "lng":  -98.220216
                            },
                            {
                                "cve_mun":  "21009",
@@ -12538,8 +12538,8 @@
                                "cve_mun":  "21095",
                                "municipio":  "La Magdalena Tlatlauquitepec",
                                "estado":  "Puebla",
-                               "lat":  18.741823,
-                               "lng":  -98.102489
+                               "lat":  18.742568,
+                               "lng":  -98.093858
                            },
                            {
                                "cve_mun":  "21102",
@@ -12748,8 +12748,8 @@
                                "cve_mun":  "23007",
                                "municipio":  "Lázaro Cárdenas",
                                "estado":  "Quintana Roo",
-                               "lat":  21.541378,
-                               "lng":  -87.262393
+                               "lat":  21.553986,
+                               "lng":  -87.33409
                            },
                            {
                                "cve_mun":  "23009",
@@ -12923,8 +12923,8 @@
                                "cve_mun":  "24051",
                                "municipio":  "Villa Hidalgo",
                                "estado":  "San Luis Potosí",
-                               "lat":  22.640764,
-                               "lng":  -100.673408
+                               "lat":  22.682163,
+                               "lng":  -100.629591
                            },
                            {
                                "cve_mun":  "24029",
@@ -13112,8 +13112,8 @@
                                "cve_mun":  "24024",
                                "municipio":  "Rioverde",
                                "estado":  "San Luis Potosí",
-                               "lat":  21.961928,
-                               "lng":  -100.034519
+                               "lat":  21.980108,
+                               "lng":  -100.248612
                            },
                            {
                                "cve_mun":  "24023",
@@ -13224,8 +13224,8 @@
                                "cve_mun":  "24011",
                                "municipio":  "Ciudad Fernández",
                                "estado":  "San Luis Potosí",
-                               "lat":  22.015813,
-                               "lng":  -100.211595
+                               "lat":  21.991202,
+                               "lng":  -100.048574
                            },
                            {
                                "cve_mun":  "24031",
@@ -13441,8 +13441,8 @@
                                "cve_mun":  "26033",
                                "municipio":  "Huatabampo",
                                "estado":  "Sonora",
-                               "lat":  26.648639,
-                               "lng":  -109.403347
+                               "lat":  26.605465,
+                               "lng":  -109.232228
                            },
                            {
                                "cve_mun":  "26034",
@@ -14561,8 +14561,8 @@
                                "cve_mun":  "29020",
                                "municipio":  "Sanctórum de Lázaro Cárdenas",
                                "estado":  "Tlaxcala",
-                               "lat":  19.547292,
-                               "lng":  -98.440753
+                               "lat":  19.551782,
+                               "lng":  -98.41593
                            },
                            {
                                "cve_mun":  "29017",
@@ -15016,8 +15016,8 @@
                                "cve_mun":  "30053",
                                "municipio":  "Cuitláhuac",
                                "estado":  "Veracruz",
-                               "lat":  18.776303,
-                               "lng":  -96.659521
+                               "lat":  18.78985,
+                               "lng":  -96.731083
                            },
                            {
                                "cve_mun":  "30183",
@@ -15079,8 +15079,8 @@
                                "cve_mun":  "30135",
                                "municipio":  "Rafael Delgado",
                                "estado":  "Veracruz",
-                               "lat":  18.80293,
-                               "lng":  -97.0956
+                               "lat":  18.796161,
+                               "lng":  -97.122464
                            },
                            {
                                "cve_mun":  "30176",
@@ -15247,8 +15247,8 @@
                                "cve_mun":  "30154",
                                "municipio":  "Tantima",
                                "estado":  "Veracruz",
-                               "lat":  21.426956,
-                               "lng":  -97.755951
+                               "lat":  21.413713,
+                               "lng":  -97.853971
                            },
                            {
                                "cve_mun":  "30155",
@@ -15268,8 +15268,8 @@
                                "cve_mun":  "30188",
                                "municipio":  "Totutla",
                                "estado":  "Veracruz",
-                               "lat":  19.226192,
-                               "lng":  -96.897063
+                               "lat":  19.232325,
+                               "lng":  -96.939803
                            },
                            {
                                "cve_mun":  "30189",
@@ -15926,8 +15926,8 @@
                                "cve_mun":  "30024",
                                "municipio":  "Tlaltetela",
                                "estado":  "Veracruz",
-                               "lat":  19.288459,
-                               "lng":  -96.824795
+                               "lat":  19.283743,
+                               "lng":  -96.933003
                            },
                            {
                                "cve_mun":  "30025",
@@ -16388,8 +16388,8 @@
                                "cve_mun":  "31071",
                                "municipio":  "Sudzal",
                                "estado":  "Yucatán",
-                               "lat":  20.804838,
-                               "lng":  -88.889214
+                               "lat":  20.784409,
+                               "lng":  -88.832138
                            },
                            {
                                "cve_mun":  "31069",
@@ -16941,8 +16941,8 @@
                                "cve_mun":  "31099",
                                "municipio":  "Uayma",
                                "estado":  "Yucatán",
-                               "lat":  20.780063,
-                               "lng":  -88.362358
+                               "lat":  20.788269,
+                               "lng":  -88.317574
                            },
                            {
                                "cve_mun":  "32058",

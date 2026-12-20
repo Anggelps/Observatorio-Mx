@@ -142,7 +142,19 @@
         <div class="chart-box">
           <canvas id="chart-programs"></canvas>
         </div>
-        <p class="method-note" data-i18n="chartProgNote">Cuando una empresa tiene múltiples programas, cada uno se cuenta por separado; la suma puede superar el total de empresas.</p>
+        <p class="method-note" data-i18n="chartProgNote">Cuando una empresa tiene múltiples programas, cada uno se cuenta por separado; una empresa puede contabilizarse en más de un municipio o programa.</p>
+        <div class="program-glossary" id="program-glossary"></div>
+      </div>
+    </section>
+
+    <!-- Gráfica por año de designación -->
+    <section class="panel" aria-labelledby="year-chart-heading">
+      <div class="panel-header">
+        <h2 id="year-chart-heading" class="panel-title" data-i18n="chartYearTitle">Empresas designadas por año</h2>
+        <span class="panel-subtitle" data-i18n="chartYearNote">Año de inclusión en la lista OFAC (sdn_advanced.xml), no el año de los hechos. Clic en una barra para filtrar.</span>
+      </div>
+      <div class="chart-box" style="height:260px;">
+        <canvas id="chart-years"></canvas>
       </div>
     </section>
 
@@ -169,6 +181,10 @@
           <label for="filter-prog" data-i18n="filterProgLabel">Programa</label>
           <select id="filter-prog" class="select"></select>
         </div>
+        <div class="control-group">
+          <label for="filter-year" data-i18n="filterYearLabel">Año de designación</label>
+          <select id="filter-year" class="select"></select>
+        </div>
         <button id="btn-clear" type="button" class="btn" data-i18n="btnClearFilters">Limpiar filtros</button>
       </div>
 
@@ -188,12 +204,13 @@
               <th class="sortable" data-sort="municipalities" data-i18n="colMun">Municipio(s) [INEGI]</th>
               <th class="sortable" data-sort="states" data-i18n="colState">Estado(s)</th>
               <th class="sortable" data-sort="programs" data-i18n="colProg">Programa(s)</th>
+              <th class="sortable" data-sort="designationYear" data-i18n="colYear">Año de designación</th>
               <th class="sortable" data-sort="raw" data-i18n="colRaw">Ciudad/Estado original (OFAC)</th>
               <th class="sortable" data-sort="addressCount" data-i18n="colAddresses">Domicilios MX</th>
             </tr>
           </thead>
           <tbody id="ofac-tbody">
-            <tr><td colspan="6" data-i18n="loadingData">Cargando datos...</td></tr>
+            <tr><td colspan="7" data-i18n="loadingData">Cargando datos...</td></tr>
           </tbody>
         </table>
       </div>

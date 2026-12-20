@@ -4,6 +4,57 @@
   var STATES_GEO_URL = '../../data/geo/estados.geojson';
   var UNIDENTIFIED = 'Sin municipio identificado';
 
+  var PROGRAM_INFO = {
+    'ILLICIT-DRUGS-EO14059': {
+      shortEs: 'Drogas ilícitas (EO 14059)',
+      shortEn: 'Illicit drugs (EO 14059)',
+      descEs: 'Orden Ejecutiva 14059 (2021), sanciones a personas involucradas en el tráfico internacional de drogas ilícitas.',
+      descEn: 'Executive Order 14059 (2021), sanctions on persons involved in the global illicit drug trade.'
+    },
+    'SDNTK': {
+      shortEs: 'Ley Kingpin (SDNTK)',
+      shortEn: 'Kingpin Act (SDNTK)',
+      descEs: 'Narcotraficantes especialmente designados, Ley Kingpin (1999).',
+      descEn: 'Specially Designated Narcotics Traffickers, Foreign Narcotics Kingpin Designation Act (1999).'
+    },
+    'SDGT': {
+      shortEs: 'Terrorista global (SDGT)',
+      shortEn: 'Global terrorist (SDGT)',
+      descEs: 'Terrorista global especialmente designado (Orden Ejecutiva 13224).',
+      descEn: 'Specially Designated Global Terrorist (Executive Order 13224).'
+    },
+    'TCO': {
+      shortEs: 'Crimen transnacional (TCO)',
+      shortEn: 'Transnational crime (TCO)',
+      descEs: 'Organizaciones criminales transnacionales (Orden Ejecutiva 13581, 2011).',
+      descEn: 'Transnational Criminal Organizations (Executive Order 13581, 2011).'
+    },
+    'FTO': {
+      shortEs: 'Org. terrorista extranjera (FTO)',
+      shortEn: 'Foreign terrorist org. (FTO)',
+      descEs: 'Organización terrorista extranjera (designación del Departamento de Estado).',
+      descEn: 'Foreign Terrorist Organization (U.S. Department of State designation).'
+    },
+    'GLOMAG': {
+      shortEs: 'Global Magnitsky (GLOMAG)',
+      shortEn: 'Global Magnitsky (GLOMAG)',
+      descEs: 'Global Magnitsky (Orden Ejecutiva 13818), corrupción y violaciones graves de derechos humanos.',
+      descEn: 'Global Magnitsky (Executive Order 13818), corruption and serious human rights abuse.'
+    },
+    'CUBA': {
+      shortEs: 'Activos cubanos (CUBA)',
+      shortEn: 'Cuban assets (CUBA)',
+      descEs: 'Reglamento de control de activos cubanos.',
+      descEn: 'Cuban Assets Control Regulations.'
+    },
+    'VENEZUELA-EO13850': {
+      shortEs: 'Venezuela (EO 13850)',
+      shortEn: 'Venezuela (EO 13850)',
+      descEs: 'Orden Ejecutiva 13850 (2018), sanciones relacionadas con Venezuela.',
+      descEn: 'Executive Order 13850 (2018), sanctions related to Venezuela.'
+    }
+  };
+
   var allEntities = [];
   var filteredEntities = [];
   var metadata = {};
@@ -16,9 +67,14 @@
   var currentMapModeInstance = null;
   var munChart = null;
   var progChart = null;
+  var yearChart = null;
 
   function t(key, vars) {
     return window.ObservatorioI18n ? window.ObservatorioI18n.t(key, vars) : key;
+  }
+
+  function getLang() {
+    return window.ObservatorioI18n ? window.ObservatorioI18n.getLang() : 'es';
   }
 
   function escapeHtml(str) {
@@ -29,12 +85,27 @@
       .replace(/"/g, '&quot;');
   }
 
+  function getProgramShortLabel(code) {
+    var info = PROGRAM_INFO[code];
+    var lang = getLang();
+    if (info) return code + ' · ' + (lang === 'en' ? info.shortEn : info.shortEs);
+    return code + ' · ' + t('progSeeOfac');
+  }
+
+  function getProgramFullDesc(code) {
+    var info = PROGRAM_INFO[code];
+    var lang = getLang();
+    if (info) return lang === 'en' ? info.descEn : info.descEs;
+    return t('progSeeOfac') + ' (https://ofac.treasury.gov/)';
+  }
+
   function getActiveFilters() {
     return {
       query: (document.getElementById('search-input').value || '').trim().toLowerCase(),
       mun: document.getElementById('filter-mun').value,
       state: document.getElementById('filter-state').value,
-      prog: document.getElementById('filter-prog').value
+      prog: document.getElementById('filter-prog').value,
+      year: document.getElementById('filter-year').value
     };
   }
 
@@ -51,6 +122,7 @@
 
     filteredEntities = allEntities.filter(function (ent) {
       if (f.prog && (ent.programs || []).indexOf(f.prog) === -1) return false;
+      if (f.year && String(ent.designationYear || '') !== f.year) return false;
 
       if (f.mun || f.state) {
         var matchingLocs = getMatchingLocations(ent, f);
@@ -61,6 +133,7 @@
         var haystack = [
           ent.name,
           ent.ent_num,
+          ent.designationYear || '',
           (ent.municipalities || []).join(' '),
           (ent.states || []).join(' '),
           (ent.programs || []).join(' '),
@@ -77,6 +150,7 @@
     renderStats(agg);
     renderMap(agg);
     renderCharts(agg);
+    renderProgramGlossary(agg.progList);
     renderTable();
   }
 
@@ -86,6 +160,9 @@
     filteredEntities.sort(function (a, b) {
       if (key === 'addressCount') {
         return ((a.addressCount || 0) - (b.addressCount || 0)) * mul;
+      }
+      if (key === 'designationYear') {
+        return ((a.designationYear || 0) - (b.designationYear || 0)) * mul;
       }
       var va = '';
       var vb = '';
@@ -110,9 +187,9 @@
   }
 
   function computeAggregations(entities, filters) {
-    // Mapa de municipio identificado -> { cve_mun, municipio, estado, lat, lng, entSet }
     var munByKey = {};
     var progCounts = {};
+    var yearCounts = {};
     var totalLocations = 0;
     var unidentifiedLocs = 0;
 
@@ -120,6 +197,10 @@
       (ent.programs || []).forEach(function (p) {
         progCounts[p] = (progCounts[p] || 0) + 1;
       });
+      if (ent.designationYear) {
+        var yr = String(ent.designationYear);
+        yearCounts[yr] = (yearCounts[yr] || 0) + 1;
+      }
 
       var locs = (filters.mun || filters.state) ? getMatchingLocations(ent, filters) : (ent.locations || []);
       locs.forEach(function (loc) {
@@ -164,10 +245,15 @@
       return b.count - a.count || a.program.localeCompare(b.program);
     });
 
+    var yearList = Object.keys(yearCounts).sort().map(function (y) {
+      return { year: y, count: yearCounts[y] };
+    });
+
     return {
       totalEntities: entities.length,
       munList: munList,
       progList: progList,
+      yearList: yearList,
       totalLocations: totalLocations,
       unidentifiedLocs: unidentifiedLocs
     };
@@ -333,6 +419,7 @@
         scales: {
           x: {
             beginAtZero: true,
+            title: { display: true, text: t('chartXAxisCompanies'), color: '#9aa7b8' },
             ticks: { color: '#9aa7b8', precision: 0 },
             grid: { color: '#222b38' }
           },
@@ -344,7 +431,7 @@
       }
     });
 
-    var progLabels = agg.progList.map(function (p) { return p.program; });
+    var progLabels = agg.progList.map(function (p) { return getProgramShortLabel(p.program); });
     var progValues = agg.progList.map(function (p) { return p.count; });
     var progCtx = document.getElementById('chart-programs').getContext('2d');
     if (progChart) progChart.destroy();
@@ -354,7 +441,7 @@
         labels: progLabels,
         datasets: [{
           data: progValues,
-          backgroundColor: '#5b8fb9',
+          backgroundColor: '#40916c',
           borderColor: 'rgba(255,255,255,0.2)',
           borderWidth: 1,
           borderRadius: 3
@@ -379,12 +466,24 @@
           tooltip: {
             backgroundColor: '#151c24',
             borderColor: '#374659',
-            borderWidth: 1
+            borderWidth: 1,
+            callbacks: {
+              title: function (items) {
+                var idx = items[0].dataIndex;
+                return agg.progList[idx] ? agg.progList[idx].program : '';
+              },
+              afterBody: function (items) {
+                var idx = items[0].dataIndex;
+                var code = agg.progList[idx] ? agg.progList[idx].program : '';
+                return code ? ['', getProgramFullDesc(code)] : [];
+              }
+            }
           }
         },
         scales: {
           x: {
             beginAtZero: true,
+            title: { display: true, text: t('chartXAxisCompanies'), color: '#9aa7b8' },
             ticks: { color: '#9aa7b8', precision: 0 },
             grid: { color: '#222b38' }
           },
@@ -395,6 +494,82 @@
         }
       }
     });
+
+    // Gráfica por año de designación
+    var yearLabels = agg.yearList.map(function (y) { return y.year; });
+    var yearValues = agg.yearList.map(function (y) { return y.count; });
+    var yearCtx = document.getElementById('chart-years').getContext('2d');
+    if (yearChart) yearChart.destroy();
+    yearChart = new Chart(yearCtx, {
+      type: 'bar',
+      data: {
+        labels: yearLabels,
+        datasets: [{
+          data: yearValues,
+          backgroundColor: '#52b788',
+          borderColor: 'rgba(255,255,255,0.2)',
+          borderWidth: 1,
+          borderRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        onClick: function (_evt, elements) {
+          if (elements && elements.length > 0) {
+            var yItem = agg.yearList[elements[0].index];
+            if (yItem) {
+              var sel = document.getElementById('filter-year');
+              sel.value = sel.value === yItem.year ? '' : yItem.year;
+              applyFilters();
+            }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#151c24',
+            borderColor: '#374659',
+            borderWidth: 1
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#9aa7b8' },
+            grid: { display: false }
+          },
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: t('chartXAxisCompanies'), color: '#9aa7b8' },
+            ticks: { color: '#9aa7b8', precision: 0 },
+            grid: { color: '#222b38' }
+          }
+        }
+      }
+    });
+  }
+
+  function renderProgramGlossary(progList) {
+    var el = document.getElementById('program-glossary');
+    if (!el) return;
+    var lang = getLang();
+    var knownCodes = Object.keys(PROGRAM_INFO);
+    var itemsHtml = knownCodes.map(function (code) {
+      var desc = lang === 'en' ? PROGRAM_INFO[code].descEn : PROGRAM_INFO[code].descEs;
+      return '<li><strong class="mono">' + escapeHtml(code) + '</strong>: ' + escapeHtml(desc) + '</li>';
+    }).join('');
+
+    var unknownCodes = (progList || [])
+      .map(function (p) { return p.program; })
+      .filter(function (c) { return !PROGRAM_INFO[c]; });
+    var unknownHtml = unknownCodes.length
+      ? '<li><strong class="mono">' + escapeHtml(unknownCodes.join(', ')) + '</strong>: ' + escapeHtml(t('progSeeOfac')) + ' (<a href="https://ofac.treasury.gov/" target="_blank" rel="noopener noreferrer">ofac.treasury.gov</a>)</li>'
+      : '';
+
+    el.innerHTML =
+      '<strong>' + escapeHtml(t('progGlossaryTitle')) + '</strong>' +
+      '<ul>' + itemsHtml + unknownHtml + '</ul>' +
+      '<div style="margin-top:6px;">' + escapeHtml(t('progGlossaryOther')) + ' <a href="https://ofac.treasury.gov/" target="_blank" rel="noopener noreferrer">https://ofac.treasury.gov/</a>.</div>';
   }
 
   function renderTable() {
@@ -406,7 +581,7 @@
     });
 
     if (filteredEntities.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6">' + escapeHtml(t('emptyTable')) + '</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7">' + escapeHtml(t('emptyTable')) + '</td></tr>';
       return;
     }
 
@@ -440,6 +615,7 @@
         '<td>' + escapeHtml(munLabels.join(' · ')) + '</td>' +
         '<td>' + escapeHtml((ent.states || []).join(' · ')) + '</td>' +
         '<td><div class="tag-list">' + (progTags || '—') + '</div></td>' +
+        '<td class="mono">' + escapeHtml(ent.designationYear || '—') + '</td>' +
         '<td class="raw-text">' + escapeHtml(rawLabels.join(' | ')) + '</td>' +
         '<td class="mono">' + escapeHtml(ent.addressCount) + '</td>' +
       '</tr>';
@@ -452,11 +628,13 @@
     var munSet = {};
     var stateSet = {};
     var progSet = {};
+    var yearSet = {};
 
     allEntities.forEach(function (ent) {
       (ent.municipalities || []).forEach(function (m) { munSet[m] = true; });
       (ent.states || []).forEach(function (s) { stateSet[s] = true; });
       (ent.programs || []).forEach(function (p) { progSet[p] = true; });
+      if (ent.designationYear) yearSet[String(ent.designationYear)] = true;
     });
 
     fillSelect('filter-mun', Object.keys(munSet).sort(function (a, b) {
@@ -468,6 +646,7 @@
       return a.localeCompare(b, 'es');
     }));
     fillSelect('filter-prog', Object.keys(progSet).sort());
+    fillSelect('filter-year', Object.keys(yearSet).sort().reverse());
   }
 
   function fillSelect(id, items) {
@@ -490,7 +669,7 @@
   }
 
   function downloadCsv() {
-    var header = ['ent_num', 'name', 'municipalities', 'cve_mun', 'states', 'programs', 'city_state_raw', 'address_count'];
+    var header = ['ent_num', 'name', 'designation_year', 'municipalities', 'cve_mun', 'states', 'programs', 'city_state_raw', 'address_count'];
     var lines = [header.join(',')];
     filteredEntities.forEach(function (ent) {
       var cves = [];
@@ -504,6 +683,7 @@
       lines.push([
         csvCell(ent.ent_num),
         csvCell(ent.name),
+        csvCell(ent.designationYear || ''),
         csvCell((ent.municipalities || []).join(' | ')),
         csvCell(cves.join(' | ')),
         csvCell((ent.states || []).join(' | ')),
@@ -543,12 +723,14 @@
     document.getElementById('filter-mun').addEventListener('change', applyFilters);
     document.getElementById('filter-state').addEventListener('change', applyFilters);
     document.getElementById('filter-prog').addEventListener('change', applyFilters);
+    document.getElementById('filter-year').addEventListener('change', applyFilters);
 
     document.getElementById('btn-clear').addEventListener('click', function () {
       document.getElementById('search-input').value = '';
       document.getElementById('filter-mun').value = '';
       document.getElementById('filter-state').value = '';
       document.getElementById('filter-prog').value = '';
+      document.getElementById('filter-year').value = '';
       if (mapInstance) mapInstance.resetView();
       applyFilters();
     });
@@ -613,7 +795,7 @@
       .catch(function (err) {
         console.error(err);
         document.getElementById('ofac-tbody').innerHTML =
-          '<tr><td colspan="6">' + escapeHtml(t('errorLoading')) + '</td></tr>';
+          '<tr><td colspan="7">' + escapeHtml(t('errorLoading')) + '</td></tr>';
         document.getElementById('results-count').textContent = t('errorLoading');
       });
   }

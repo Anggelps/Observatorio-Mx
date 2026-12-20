@@ -1,6 +1,7 @@
 (function () {
-  // Escala secuencial compartida (claro -> intenso) para mapa y gráfica municipal
-  var COLOR_SCALE = ['#f6e2b3', '#f0b860', '#e5823b', '#cf522f', '#9e2a2b'];
+  // Escala secuencial de verdes (verde oscuro apagado -> verde brillante) para mapa y gráfica municipal
+  var COLOR_SCALE = ['#1b4332', '#2d6a4f', '#40916c', '#52b788', '#74e39a'];
+  var MEXICO_BOUNDS = [[14.5, -118.5], [32.8, -86.5]];
 
   function getSequentialColor(value, maxValue) {
     if (!maxValue || maxValue <= 0 || value <= 0) return COLOR_SCALE[0];
@@ -88,17 +89,12 @@
    */
   function createProportionalMap(containerId, options) {
     var opts = options || {};
-    var map = L.map(containerId, {
-      center: opts.center || [23.6345, -102.5528],
-      zoom: opts.zoom || 5,
-      minZoom: 4,
-      maxZoom: 14
-    });
+    var map = L.map(containerId, { minZoom: 4, maxZoom: 14 });
+    map.fitBounds(MEXICO_BOUNDS);
     addBaseTiles(map);
     addStateBoundaries(map, opts.statesGeojson);
 
     var layerGroup = L.layerGroup().addTo(map);
-    var lastHasFit = false;
 
     function update(items, selectedCveMun) {
       layerGroup.clearLayers();
@@ -115,8 +111,7 @@
 
       var maxCount = valid.reduce(function (m, d) { return Math.max(m, d.count); }, 1);
       var minRadius = 6;
-      var maxRadius = 26;
-      var bounds = [];
+      var maxRadius = 24;
       var labels = opts.getPopupLabels ? opts.getPopupLabels() : {
         municipality: 'Municipio',
         state: 'Estado',
@@ -135,7 +130,7 @@
           color: isSelected ? '#ffffff' : 'rgba(255,255,255,0.45)',
           weight: isSelected ? 2.5 : 1,
           opacity: 1,
-          fillOpacity: isSelected ? 0.95 : 0.82
+          fillOpacity: isSelected ? 0.95 : 0.85
         });
 
         marker.bindTooltip(buildHoverHtml(labels, d.municipio, d.estado, d.cve_mun, d.count), {
@@ -150,19 +145,13 @@
         });
 
         marker.addTo(layerGroup);
-        bounds.push([d.lat, d.lng]);
       });
-
-      if (!lastHasFit && bounds.length > 0) {
-        map.fitBounds(bounds, { padding: [28, 28], maxZoom: 7 });
-        lastHasFit = true;
-      }
     }
 
     return {
       map: map,
       update: update,
-      resetView: function () { lastHasFit = false; },
+      resetView: function () { map.fitBounds(MEXICO_BOUNDS); },
       invalidateSize: function () { map.invalidateSize(); },
       destroy: function () { map.remove(); }
     };
@@ -174,22 +163,15 @@
    */
   function createChoroplethMap(containerId, options) {
     var opts = options || {};
-    var map = L.map(containerId, {
-      center: opts.center || [23.6345, -102.5528],
-      zoom: opts.zoom || 5,
-      minZoom: 4,
-      maxZoom: 14
-    });
+    var map = L.map(containerId, { minZoom: 4, maxZoom: 14 });
+    map.fitBounds(MEXICO_BOUNDS);
     addBaseTiles(map);
     addStateBoundaries(map, opts.statesGeojson);
 
     var geoLayer = null;
-    var labelsLayer = L.layerGroup().addTo(map);
-    var lastHasFit = false;
 
     function update(geojson, items, selectedCveMun) {
       if (geoLayer) map.removeLayer(geoLayer);
-      labelsLayer.clearLayers();
 
       var byCve = {};
       var maxVal = 0;
@@ -213,11 +195,6 @@
         companies: 'Empresas'
       };
 
-      var top10Set = {};
-      (items || []).slice(0, 10).forEach(function (d) {
-        if (d.cve_mun && d.count > 0) top10Set[d.cve_mun] = true;
-      });
-
       geoLayer = L.geoJSON(geojson, {
         style: function (feature) {
           var p = feature.properties || {};
@@ -228,8 +205,8 @@
           return {
             fillColor: val > 0 ? getSequentialColor(val, maxVal) : '#1b2430',
             weight: isSelected ? 2.5 : (val > 0 ? 1.1 : 0.6),
-            color: isSelected ? '#ffffff' : (val > 0 ? '#4d5e73' : '#283342'),
-            fillOpacity: val > 0 ? 0.82 : 0.14
+            color: isSelected ? '#ffffff' : (val > 0 ? '#5c7a6b' : '#283342'),
+            fillOpacity: val > 0 ? 0.85 : 0.14
           };
         },
         onEachFeature: function (feature, layer) {
@@ -256,36 +233,14 @@
               opts.onSelectMunicipio({ cve_mun: cve, municipio: munName, estado: stateName, count: val });
             }
           });
-
-          if (top10Set[cve] && item) {
-            var center = (item.lat != null && item.lng != null)
-              ? [item.lat, item.lng]
-              : layer.getBounds().getCenter();
-            L.tooltip({
-              permanent: true,
-              direction: 'center',
-              className: 'mun-label-tooltip'
-            })
-              .setLatLng(center)
-              .setContent(escapeHtml(munName))
-              .addTo(labelsLayer);
-          }
         }
       }).addTo(map);
-
-      if (!lastHasFit && geoLayer.getLayers().length > 0) {
-        var b = geoLayer.getBounds();
-        if (b.isValid()) {
-          map.fitBounds(b, { padding: [24, 24], maxZoom: 7 });
-          lastHasFit = true;
-        }
-      }
     }
 
     return {
       map: map,
       update: update,
-      resetView: function () { lastHasFit = false; },
+      resetView: function () { map.fitBounds(MEXICO_BOUNDS); },
       invalidateSize: function () { map.invalidateSize(); },
       destroy: function () { map.remove(); }
     };
@@ -293,6 +248,7 @@
 
   window.ObservatorioMapa = {
     COLOR_SCALE: COLOR_SCALE,
+    MEXICO_BOUNDS: MEXICO_BOUNDS,
     getSequentialColor: getSequentialColor,
     getLegendRanges: getLegendRanges,
     renderLegend: renderLegend,

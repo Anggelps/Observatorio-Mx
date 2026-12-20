@@ -13,7 +13,9 @@
 #>
 
 [CmdletBinding()]
-param()
+param(
+    [string]$LocalSdnAdvancedXml = ''
+)
 
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -32,6 +34,7 @@ foreach ($d in @($DataDir, $RawDir, $GeoDir, $HistDir)) {
 
 $SdnUrl = 'https://www.treasury.gov/ofac/downloads/sdn.csv'
 $AddUrl = 'https://www.treasury.gov/ofac/downloads/add.csv'
+$SdnAdvUrl = 'https://www.treasury.gov/ofac/downloads/sanctions/1.0/sdn_advanced.xml'
 $InegiMgeeUrl = 'https://gaia.inegi.org.mx/wscatgeo/v2/mgee/'
 $InegiGeoMgemBase = 'https://gaia.inegi.org.mx/wscatgeo/v2/geo/mgem/'
 $InegiLocSearchBase = 'https://gaia.inegi.org.mx/wscatgeo/v2/localidades/buscar/'
@@ -64,9 +67,69 @@ function Normalize-Key {
     return $t.Trim()
 }
 
+function Test-PointInRing {
+    param([double]$X, [double]$Y, $Ring)
+    $inside = $false
+    $j = $Ring.Count - 1
+    for ($i = 0; $i -lt $Ring.Count; $i++) {
+        $xi = [double]$Ring[$i][0]; $yi = [double]$Ring[$i][1]
+        $xj = [double]$Ring[$j][0]; $yj = [double]$Ring[$j][1]
+        $denom = ($yj - $yi)
+        if ([Math]::Abs($denom) -lt 1e-18) { $denom = 1e-18 }
+        $intersect = (($yi -gt $Y) -ne ($yj -gt $Y)) -and ($X -lt ($xj - $xi) * ($Y - $yi) / $denom + $xi)
+        if ($intersect) { $inside = -not $inside }
+        $j = $i
+    }
+    return $inside
+}
+
+function Test-PointInGeom {
+    param([double]$Lng, [double]$Lat, $Geometry)
+    if ($Geometry.type -eq 'Polygon') {
+        return (Test-PointInRing -X $Lng -Y $Lat -Ring $Geometry.coordinates[0])
+    } elseif ($Geometry.type -eq 'MultiPolygon') {
+        foreach ($p in $Geometry.coordinates) {
+            if (Test-PointInRing -X $Lng -Y $Lat -Ring $p[0]) { return $true }
+        }
+    }
+    return $false
+}
+
+function Get-InteriorScanlinePoint {
+    param($Ring)
+    $minY = [double]::PositiveInfinity; $maxY = [double]::NegativeInfinity
+    foreach ($pt in $Ring) {
+        $y = [double]$pt[1]
+        if ($y -lt $minY) { $minY = $y }
+        if ($y -gt $maxY) { $maxY = $y }
+    }
+    $midY = ($minY + $maxY) * 0.5
+    $xs = New-Object System.Collections.Generic.List[double]
+    $j = $Ring.Count - 1
+    for ($i = 0; $i -lt $Ring.Count; $i++) {
+        $x0 = [double]$Ring[$i][0]; $y0 = [double]$Ring[$i][1]
+        $x1 = [double]$Ring[$j][0]; $y1 = [double]$Ring[$j][1]
+        if ((($y0 -le $midY) -and ($y1 -gt $midY)) -or (($y1 -le $midY) -and ($y0 -gt $midY))) {
+            $xInt = $x0 + ($midY - $y0) * ($x1 - $x0) / ($y1 - $y0)
+            $xs.Add($xInt)
+        }
+        $j = $i
+    }
+    if ($xs.Count -ge 2) {
+        $xs.Sort()
+        $bestW = -1.0; $bestX = ($xs[0] + $xs[1]) * 0.5
+        for ($k = 0; $k -lt ($xs.Count - 1); $k += 2) {
+            $w = $xs[$k + 1] - $xs[$k]
+            if ($w -gt $bestW) { $bestW = $w; $bestX = ($xs[$k] + $xs[$k + 1]) * 0.5 }
+        }
+        return @{ lat = [Math]::Round($midY, 6); lng = [Math]::Round($bestX, 6) }
+    }
+    return $null
+}
+
 function Get-PolygonCentroid {
     param($Geometry)
-    # Calcula el centroide aproximado del anillo exterior principal (GeoJSON Polygon / MultiPolygon)
+    # Calcula el centroide aproximado del anillo exterior principal y garantiza que caiga dentro del polígono
     $ring = $null
     if ($Geometry.type -eq 'Polygon') {
         $ring = $Geometry.coordinates[0]
@@ -98,18 +161,21 @@ function Get-PolygonCentroid {
         $cy += ($y0 + $y1) * $cross
     }
     $area *= 0.5
+    $candLat = $null; $candLng = $null
     if ([Math]::Abs($area) -lt 1e-10) {
         $sumX = 0.0; $sumY = 0.0
         foreach ($pt in $ring) { $sumX += [double]$pt[0]; $sumY += [double]$pt[1] }
-        return @{
-            lat = [Math]::Round($sumY / $n, 6)
-            lng = [Math]::Round($sumX / $n, 6)
-        }
+        $candLat = [Math]::Round($sumY / $n, 6)
+        $candLng = [Math]::Round($sumX / $n, 6)
+    } else {
+        $candLat = [Math]::Round($cy / (6.0 * $area), 6)
+        $candLng = [Math]::Round($cx / (6.0 * $area), 6)
     }
-    return @{
-        lat = [Math]::Round($cy / (6.0 * $area), 6)
-        lng = [Math]::Round($cx / (6.0 * $area), 6)
+    if (-not (Test-PointInGeom -Lng $candLng -Lat $candLat -Geometry $Geometry)) {
+        $scan = Get-InteriorScanlinePoint -Ring $ring
+        if ($scan) { return $scan }
     }
+    return @{ lat = $candLat; lng = $candLng }
 }
 
 try {
@@ -532,7 +598,45 @@ try {
         }
     }
 
-    Write-Host "[4/5] Resolviendo ubicaciones con INEGI y agregando por empresa (ent_num)..."
+    Write-Host "[4/5] Extrayendo año de designación (sdn_advanced.xml) y resolviendo ubicaciones..."
+    $TmpXml = if ($LocalSdnAdvancedXml -and (Test-Path $LocalSdnAdvancedXml)) {
+        $LocalSdnAdvancedXml
+    } else {
+        $p = Join-Path $TempDir 'sdn_advanced.xml'
+        Invoke-WebRequest -Uri $SdnAdvUrl -OutFile $p -UseBasicParsing -TimeoutSec 180
+        $p
+    }
+
+    $DesignationByEnt = @{}
+    $xmlReader = [System.Xml.XmlReader]::Create($TmpXml)
+    while ($xmlReader.Read()) {
+        if ($xmlReader.NodeType -eq [System.Xml.XmlNodeType]::Element -and $xmlReader.LocalName -eq 'SanctionsEntry') {
+            $pidAttr = $xmlReader.GetAttribute('ProfileID')
+            if ($pidAttr -and $MxEntityIdSet.ContainsKey($pidAttr)) {
+                $entryXml = [xml]$xmlReader.ReadOuterXml()
+                $nsm = New-Object System.Xml.XmlNamespaceManager($entryXml.NameTable)
+                $nsm.AddNamespace('s', $entryXml.DocumentElement.NamespaceURI)
+                $events = $entryXml.SelectNodes('.//s:EntryEvent/s:Date', $nsm)
+                foreach ($evDate in $events) {
+                    $yrNode = $evDate.SelectSingleNode('s:Year', $nsm)
+                    $moNode = $evDate.SelectSingleNode('s:Month', $nsm)
+                    $dyNode = $evDate.SelectSingleNode('s:Day', $nsm)
+                    if ($yrNode -and $yrNode.InnerText -match '^\d{4}$') {
+                        $yr = [int]$yrNode.InnerText
+                        $mo = if ($moNode) { $moNode.InnerText.PadLeft(2, '0') } else { '01' }
+                        $dy = if ($dyNode) { $dyNode.InnerText.PadLeft(2, '0') } else { '01' }
+                        $dtStr = "$yr-$mo-$dy"
+                        if (-not $DesignationByEnt.ContainsKey($pidAttr) -or $dtStr -lt $DesignationByEnt[$pidAttr].date) {
+                            $DesignationByEnt[$pidAttr] = @{ year = $yr; date = $dtStr }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    $xmlReader.Close()
+    Write-Host ("   Fechas de designación encontradas para {0} de {1} empresas." -f $DesignationByEnt.Count, $MxSdnEntities.Count)
+
     $AddByEnt = @{}
     foreach ($a in $MxAddEntities) {
         $eid = $a.ent_num.Trim()
@@ -582,15 +686,18 @@ try {
             }
         }
 
+        $desInfo = if ($DesignationByEnt.ContainsKey($eid)) { $DesignationByEnt[$eid] } else { $null }
         $EntitiesOut.Add([PSCustomObject]@{
-            ent_num        = $eid
-            name           = $name
-            programs       = $progList
-            programsRaw    = $progRaw
-            municipalities = $munList
-            states         = $stateList
-            addressCount   = $locs.Count
-            locations      = $locs
+            ent_num         = $eid
+            name            = $name
+            designationYear = if ($desInfo) { $desInfo.year } else { $null }
+            designationDate = if ($desInfo) { $desInfo.date } else { $null }
+            programs        = $progList
+            programsRaw     = $progRaw
+            municipalities  = $munList
+            states          = $stateList
+            addressCount    = $locs.Count
+            locations       = $locs
         })
     }
 
